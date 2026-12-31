@@ -61,3 +61,32 @@ it('ignores first install and offers a reload after another window updates', asy
   app.apply()
   expect(app.reload).toHaveBeenCalledOnce()
 })
+
+it('stays dismissed for the same release and offers the next one', async () => {
+  const app = setup(true)
+  await Promise.resolve()
+  app.registration.waiting = app.worker
+  app.worker.state = 'installed'
+  app.worker.dispatchEvent(new Event('statechange'))
+  app.later()
+  expect(app.ready.value).toBe(false)
+  document.dispatchEvent(new Event('visibilitychange'))
+  expect(app.ready.value).toBe(false)
+  app.registration.waiting = { ...app.worker }
+  document.dispatchEvent(new Event('visibilitychange'))
+  expect(app.ready.value).toBe(true)
+})
+
+it('offers a dismissed release again once another window has switched to it', async () => {
+  const app = setup(true)
+  await Promise.resolve()
+  app.registration.waiting = app.worker
+  window.dispatchEvent(new Event('online'))
+  app.later()
+  app.registration.waiting = null
+  app.serviceWorker.dispatchEvent(new Event('controllerchange'))
+  expect(app.ready.value).toBe(true)
+  app.later()
+  document.dispatchEvent(new Event('visibilitychange'))
+  expect(app.ready.value).toBe(false)
+})

@@ -1,4 +1,5 @@
 import { defineNuxtConfig } from 'nuxt/config'
+import { useRuntimeConfig } from 'nuxt/kit'
 
 import { writeServiceWorker } from './build/serviceWorker'
 
@@ -65,7 +66,7 @@ export default defineNuxtConfig({
   ],
   experimental: { appManifest: false },
   hooks: {
-    'nitro:build:public-assets': nitro => writeServiceWorker(nitro.options.output.publicDir),
+    'nitro:build:public-assets': nitro => writeServiceWorker(nitro.options.output.publicDir, useRuntimeConfig().public),
   },
   components: [
     { path: '~/components/layout', pathPrefix: false },

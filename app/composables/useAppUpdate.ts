@@ -7,10 +7,13 @@ export function useAppUpdate() {
   let controlled = false
   let changed = false
   let disposed = false
+  // The waiting worker the pilot postponed. Null means they postponed a plain reload.
+  let postponed: ServiceWorker | null | undefined
 
   function takeover() {
     if (controlled) {
       changed = true
+      postponed = undefined
       if (applying.value) window.location.reload()
       else ready.value = true
     }
@@ -18,7 +21,8 @@ export function useAppUpdate() {
   }
 
   function inspect() {
-    ready.value = changed || Boolean(controlled && registration?.waiting)
+    const waiting = registration?.waiting ?? null
+    ready.value = (changed || Boolean(controlled && waiting)) && waiting !== postponed
   }
 
   function track() {
@@ -64,6 +68,11 @@ export function useAppUpdate() {
     waiting.postMessage({ type: 'SKIP_WAITING' })
   }
 
+  function later() {
+    postponed = registration?.waiting ?? null
+    ready.value = false
+  }
+
   onMounted(() => {
     if (!import.meta.env.PROD || !navigator.serviceWorker) return
     controlled = Boolean(navigator.serviceWorker.controller)
@@ -81,5 +90,5 @@ export function useAppUpdate() {
     document.removeEventListener('visibilitychange', check)
   })
 
-  return { ready, applying, apply }
+  return { ready, applying, apply, later }
 }
