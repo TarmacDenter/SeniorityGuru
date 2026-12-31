@@ -8,6 +8,7 @@ import { appTheme } from '~/theme';
       <NuxtLayout>
         <NuxtPage />
       </NuxtLayout>
+      <UpdateBanner />
     </UTheme>
   </UApp>
 </template>

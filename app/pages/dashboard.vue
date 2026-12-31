@@ -113,11 +113,11 @@ const panelUi = computed(() => ({
             Import your airline's seniority list to see your rank, trajectory, and retirement projections.
           </p>
         </div>
-        <div class="flex gap-3 flex-wrap justify-center">
-          <UButton to="/seniority/upload" icon="i-lucide-file-input" size="lg">
+        <div class="grid w-full max-w-sm gap-3 sm:grid-cols-2">
+          <UButton to="/seniority/upload" icon="i-lucide-file-input" size="lg" block>
             Import a list
           </UButton>
-          <UButton to="/settings" variant="ghost" icon="i-lucide-settings" size="lg">
+          <UButton to="/settings" color="neutral" variant="outline" icon="i-lucide-settings" size="lg" block>
             Set up your profile
           </UButton>
         </div>

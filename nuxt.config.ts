@@ -1,4 +1,7 @@
 import { defineNuxtConfig } from 'nuxt/config'
+import { useRuntimeConfig } from 'nuxt/kit'
+
+import { writeServiceWorker } from './build/serviceWorker'
 
 const SITE_TITLE = 'SeniorityGuru — Pilot Seniority Tracker'
 const SITE_DESCRIPTION = 'Analyze your company seniority list in your browser: retirements by base, seat and fleet over the time horizon you choose. The file is saved on your device and never sent to a server.'
@@ -48,6 +51,16 @@ export default defineNuxtConfig({
       colors: ['primary', 'secondary', 'success', 'info', 'warning', 'error', 'past', 'imminent', 'soon']
     }
   },
+  icon: {
+    // Without a server, icons outside this bundle load from the Iconify API and are blank offline.
+    clientBundle: {
+      scan: {
+        globInclude: ['app/**/*.{vue,ts}'],
+        globExclude: ['**/*.test.ts'],
+        additionalCollections: ['selfhst'],
+      },
+    },
+  },
   runtimeConfig: {
     public: {
       bmcUrl: '',
@@ -59,14 +72,11 @@ export default defineNuxtConfig({
     '@nuxt/ui',
     '@pinia/nuxt',
     '@vercel/analytics',
-    '@vite-pwa/nuxt',
     '@nuxt/content',
   ],
-  pwa: {
-    registerType: 'autoUpdate',
-    workbox: {
-      navigateFallback: '/',
-    },
+  experimental: { appManifest: false },
+  hooks: {
+    'nitro:build:public-assets': nitro => writeServiceWorker(nitro.options.output.publicDir, useRuntimeConfig().public),
   },
   components: [
     { path: '~/components/layout', pathPrefix: false },
@@ -86,6 +96,7 @@ export default defineNuxtConfig({
     preset: 'vercel'
   },
   routeRules: {
+    '/sw.js': { headers: { 'cache-control': 'no-store' } },
     '/welcome': { redirect: '/' },
   },
 });
