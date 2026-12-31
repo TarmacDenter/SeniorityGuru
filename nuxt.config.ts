@@ -1,5 +1,7 @@
 import { defineNuxtConfig } from 'nuxt/config'
 
+import { writeServiceWorker } from './build/serviceWorker'
+
 const SITE_TITLE = 'SeniorityGuru — Pilot Seniority Tracker'
 const SITE_DESCRIPTION = 'Analyze your company seniority list in your browser: retirements by base, seat and fleet over the time horizon you choose. The file is saved on your device and never sent to a server.'
 // Crawlers need an absolute URL.
@@ -59,14 +61,11 @@ export default defineNuxtConfig({
     '@nuxt/ui',
     '@pinia/nuxt',
     '@vercel/analytics',
-    '@vite-pwa/nuxt',
     '@nuxt/content',
   ],
-  pwa: {
-    registerType: 'autoUpdate',
-    workbox: {
-      navigateFallback: '/',
-    },
+  experimental: { appManifest: false },
+  hooks: {
+    'nitro:build:public-assets': nitro => writeServiceWorker(nitro.options.output.publicDir),
   },
   components: [
     { path: '~/components/layout', pathPrefix: false },
@@ -86,6 +85,7 @@ export default defineNuxtConfig({
     preset: 'vercel'
   },
   routeRules: {
+    '/sw.js': { headers: { 'cache-control': 'no-store' } },
     '/welcome': { redirect: '/' },
   },
 });
