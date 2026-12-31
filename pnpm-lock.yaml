@@ -84,6 +84,12 @@ importers:
       '@iconify-json/lucide':
         specifier: ^1.2.96
         version: 1.2.96
+      '@iconify-json/selfhst':
+        specifier: ^1.2.44
+        version: 1.2.44
+      '@iconify-json/simple-icons':
+        specifier: ^1.2.108
+        version: 1.2.108
       '@nuxt/eslint':
         specifier: ^1.15.2
         version: 1.15.2(@typescript-eslint/utils@8.57.0(eslint@9.39.4(jiti@2.7.0))(typescript@5.9.3))(@vue/compiler-sfc@3.5.41)(eslint@9.39.4(jiti@2.7.0))(magicast@0.5.4)(typescript@5.9.3)(vite@8.2.1(@types/node@22.19.13)(esbuild@0.27.3)(jiti@2.7.0)(terser@5.50.0)(tsx@4.21.0)(yaml@2.9.0))
@@ -1009,6 +1015,12 @@ packages:
 
   '@iconify-json/lucide@1.2.96':
     resolution: {integrity: sha512-EICTusj67lvSmEaH/Lhe68ZyzcgfcPNpY00exAOkoo+z2fnLeNy31mdE3E/4/q8WjzZrICAZDxY3d6j7LzkgNA==}
+
+  '@iconify-json/selfhst@1.2.44':
+    resolution: {integrity: sha512-zqY3sy+I2ng50Ipx0rbyOnVcYjpP8CLoXGdK4iZEmnE6qFI4svz1TnJMjhPpLGpGwvrqxlNRjmIBukXAVPIiHA==}
+
+  '@iconify-json/simple-icons@1.2.108':
+    resolution: {integrity: sha512-aZDRhPQgRxPI+8DdTVjWl50D6Ui0utcbqgRpppZT7HH5L8qo3YnGMhAA8T7GIPhRPDQx+zfu+fkFeWvq+VtJtw==}
 
   '@iconify/collections@1.0.724':
     resolution: {integrity: sha512-wl26lugNV8a3z1bsJyNceAnGeOCrvkXdZmw1Yvs40qLlz90EzMYPYA2OLFITzC9ALx6Ar3vyzEKo7ZNNKw0zjg==}
@@ -7883,6 +7895,14 @@ snapshots:
   '@humanwhocodes/retry@0.4.3': {}
 
   '@iconify-json/lucide@1.2.96':
+    dependencies:
+      '@iconify/types': 2.0.0
+
+  '@iconify-json/selfhst@1.2.44':
+    dependencies:
+      '@iconify/types': 2.0.0
+
+  '@iconify-json/simple-icons@1.2.108':
     dependencies:
       '@iconify/types': 2.0.0
 

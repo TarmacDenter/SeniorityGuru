@@ -54,7 +54,11 @@ export default defineNuxtConfig({
   icon: {
     // Without a server, icons outside this bundle load from the Iconify API and are blank offline.
     clientBundle: {
-      scan: { globInclude: ['app/**/*.{vue,ts}'], globExclude: ['**/*.test.ts'] },
+      scan: {
+        globInclude: ['app/**/*.{vue,ts}'],
+        globExclude: ['**/*.test.ts'],
+        additionalCollections: ['selfhst'],
+      },
     },
   },
   runtimeConfig: {

@@ -20,7 +20,7 @@ const sizeClass = computed(() => {
 <template>
   <UTooltip :text="text">
     <UIcon
-      name="i-heroicons-information-circle"
+      name="i-lucide-info"
       :class="[sizeClass, 'text-[--ui-text-muted] cursor-help']"
     />
   </UTooltip>
