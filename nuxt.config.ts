@@ -51,6 +51,12 @@ export default defineNuxtConfig({
       colors: ['primary', 'secondary', 'success', 'info', 'warning', 'error', 'past', 'imminent', 'soon']
     }
   },
+  icon: {
+    // Without a server, icons outside this bundle load from the Iconify API and are blank offline.
+    clientBundle: {
+      scan: { globInclude: ['app/**/*.{vue,ts}'], globExclude: ['**/*.test.ts'] },
+    },
+  },
   runtimeConfig: {
     public: {
       bmcUrl: '',
